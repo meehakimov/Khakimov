@@ -64,7 +64,7 @@ section {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: url(./images/2026-Porsche-911-GT3-R-002-1080.jpg) no-repeat;
+  background: url(./images/Gemini_Generated_Image_948eb824fd97924a.jpeg) no-repeat;
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -92,7 +92,7 @@ section {
 }
 
 .animated-text h3 {
-  color: #e21111;
+  color: #11cae2;
   font-size: 52px;
   font-weight: 700;
   line-height: 70px;
@@ -190,44 +190,145 @@ section {
   transform: translateX(-50%);
 }
 
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
 .about .content {
   position: relative;
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-top: 20px;
+  gap: 35px;
+  margin-top: 30px;
+}
+
+/* Columns */
+
+.about .content .column {
+  position: relative;
+  width: 50%;
+  min-width: 0;
 }
 
 .about .content .col-left {
-  position: relative;
-  width: 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+/* Coding Animation */
+
+.coding-animation {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: none;
+  background: transparent;
+}
+
+/* About Text */
 
 .about .content .col-right {
-  position: relative;
-  width: 45%;
-}
-
-.about .content .img-card {
-  position: relative;
-  width: 100%;
-  /* min-height: 450px; */
-}
-
-.about .content .img-card img {
-  position:relative;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .about .content-title {
   font-size: 26px;
   font-weight: 800;
+  line-height: 1.4;
   margin-bottom: 20px;
+}
+
+.about .paragraph-text {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 992px) {
+  .about .content {
+    gap: 20px;
+  }
+
+  .coding-animation {
+    height: 420px;
+  }
+
+  .about .content-title {
+    font-size: 23px;
+  }
+
+  .about .paragraph-text {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+  .about .content {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .about .content .column {
+    width: 100%;
+  }
+
+  .about .content .col-left {
+    width: 100%;
+  }
+
+  .coding-animation {
+    height: 300px;
+  }
+
+  .about .content-title {
+    font-size: 23px;
+    margin-bottom: 12px;
+  }
+
+  .about .paragraph-text {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+  .about .content {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .coding-animation {
+    height: 230px;
+  }
+
+  .about .content-title {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .about .paragraph-text {
+    font-size: 14px;
+    line-height: 1.65;
+  }
 }
 
 .skills {
@@ -368,17 +469,27 @@ section {
   background: #05040a;
 }
 
+
 .work .content {
   display: flex;
   justify-content: center;
   flex-direction: row;
   flex-wrap: wrap;
   margin-top: 20px;
+
+  counter-reset: project;
 }
 
 .work .content .card {
+  position: relative;
   width: 340px;
   margin: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+  border-radius: 10px;
+
+  counter-increment: project;
 }
 
 .work .content .card-img {
@@ -400,8 +511,32 @@ section {
   transition: 0.5s ease;
 }
 
-.work .content .card-img img:hover {
-  transform: scale(1.2);
+/* Project nomi */
+.work .content .card::after {
+  content: "PROJECT " counter(project);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Hover effect */
+.work .content .card:hover .card-img img {
+  opacity: 0.3;
+  transform: scale(1.05);
+}
+
+.work .content .card:hover::after {
+  opacity: 1;
 }
 
 .contact .content {
